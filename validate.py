@@ -1,5 +1,4 @@
-# Run before every push: python3 validate.py
-# A bad curated.json leaves fresh installs with no studies, so fail loudly here instead.
+# Run `python3 validate.py` before every push: one bad entry leaves fresh installs with no studies.
 import json, re, sys, pathlib
 
 HERE = pathlib.Path(__file__).parent
