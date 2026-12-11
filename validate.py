@@ -30,6 +30,9 @@ for index, entry in enumerate(tracks):
     elif not all(isinstance(url, str) and url.startswith("https://") for url in urls):
         errors.append(f"{label}: every url must be a quoted https:// string")
 
+for name in sorted(study_names - seen):
+    errors.append(f'"{name}": in TrackType.swift but has no curated.json entry (the study would show empty)')
+
 if errors:
     sys.exit("curated.json failed:\n" + "\n".join(errors))
 print(f"curated.json OK: {len(tracks)} entries")
